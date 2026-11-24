@@ -266,7 +266,10 @@ defmodule Bonfire.Posts.LiveHandler do
     current_user = current_user_required!(socket)
 
     with %{valid?: true} <- post_changeset(attrs, current_user),
-         uploaded_media <- live_upload_files(current_user, upload_metadata, socket),
+         {attrs, uploaded_media} <-
+           live_upload_files_into(attrs, current_user, upload_metadata, socket,
+             body_path: [:post, :post_content, :html_body]
+           ),
          {final_to_circles, verb_grants} <- transform_circles_for_backend(params) do
       opts =
         [
