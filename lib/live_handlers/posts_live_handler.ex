@@ -266,7 +266,8 @@ defmodule Bonfire.Posts.LiveHandler do
     current_user = current_user_required!(socket)
 
     with %{valid?: true} <- post_changeset(attrs, current_user),
-         {attrs, uploaded_media} <-
+         # a refused upload is `{:error, message}`: not a pair of attrs and media, so it goes to `else`
+         {attrs, uploaded_media} when is_map(attrs) <-
            live_upload_files_into(attrs, current_user, upload_metadata, socket,
              body_path: [:post, :post_content, :html_body]
            ),
