@@ -30,7 +30,6 @@ defmodule Bonfire.UI.Posts.Benchmark do
   import Bonfire.UI.Common.Testing.Helpers
   use Bonfire.Common.Config
   alias Bonfire.Common.Utils
-  import Untangle
 
   alias Bonfire.Common.Cache
   alias Bonfire.Posts.Fake, as: PostFake

@@ -69,7 +69,7 @@ defmodule Bonfire.UI.Posts.PostLive do
      )}
   end
 
-  def handle_params(%{"id" => "comment_" <> comment_id} = params, _url, socket)
+  def handle_params(%{"id" => "comment_" <> comment_id}, _url, socket)
       when is_binary(comment_id) do
     # deprecated - keeping to avoid broken links
     debug(comment_id, "comment_id that needs redirection")
