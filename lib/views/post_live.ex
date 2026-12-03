@@ -111,18 +111,26 @@ defmodule Bonfire.UI.Posts.PostLive do
           reply_id: reply_id,
           #  url: url
           include_path_ids:
-            Bonfire.Social.Threads.LiveHandler.maybe_include_path_ids(
+            maybe_apply(Bonfire.Social.Threads.LiveHandler, :maybe_include_path_ids, [
               reply_id,
               e(params, "level", nil),
               e(assigns(socket), :__context__, nil) || assigns(socket)
-            )
+            ])
         )
 
       with %Phoenix.LiveView.Socket{} = socket <-
-             Bonfire.Social.Objects.LiveHandler.load_object_assigns(socket) do
-        case Bonfire.Social.Objects.LiveHandler.reply_in_thread(socket, reply_id) do
-          nil -> {:noreply, Bonfire.Social.Objects.LiveHandler.assign_thread_bell(socket)}
-          in_thread -> {:noreply, redirect_to(socket, in_thread)}
+             maybe_apply(Bonfire.Social.Objects.LiveHandler, :load_object_assigns, [socket],
+               fallback_return: {:error, :not_found}
+             ) do
+        case maybe_apply(Bonfire.Social.Objects.LiveHandler, :reply_in_thread, [socket, reply_id]) do
+          nil ->
+            {:noreply,
+             maybe_apply(Bonfire.Social.Objects.LiveHandler, :assign_thread_bell, [socket],
+               fallback_return: socket
+             )}
+
+          in_thread ->
+            {:noreply, redirect_to(socket, in_thread)}
         end
       else
         {:error, :not_found} ->
