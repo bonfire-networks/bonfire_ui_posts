@@ -30,7 +30,7 @@ defmodule Bonfire.Posts.LiveHandler do
     # end
   end
 
-  defp do_transform_circles_for_backend(to_circles, verb_permissions \\ nil) do
+  defp do_transform_circles_for_backend(to_circles, verb_permissions) do
     {
       normalize_circles_from_params(to_circles || []),
       if not is_nil(verb_permissions) and verb_permissions != %{} do
@@ -150,13 +150,20 @@ defmodule Bonfire.Posts.LiveHandler do
        |> assign(:object, Map.put(assigns(socket)[:object] || %{}, :post_content, updated))
        |> assign_flash(:info, l("Edited!"))}
     else
-      {:ok, :no_changes} ->
+      # TODO: nothing returns this (`PostContents.edit` only returns `{:ok, content}`, `{:error, _}` or `nil`), remove or make `edit` return it when nothing changed
+      # {:ok, :no_changes} ->
+      #   Bonfire.UI.Common.OpenModalLive.close()
+      #   {:noreply, socket}
+
+      nil ->
+        # TODO: `edit` returns nil when the user may not edit the post or it's gone, so the modal closes with no message and the user doesn't know the edit wasn't saved; show an error flash
         Bonfire.UI.Common.OpenModalLive.close()
         {:noreply, socket}
 
-      nil ->
-        Bonfire.UI.Common.OpenModalLive.close()
-        {:noreply, socket}
+      {:error, e} ->
+        error(e, "Could not save the edit")
+
+        {:noreply, assign_error(socket, l("Could not save your edit"))}
     end
   end
 
@@ -232,14 +239,6 @@ defmodule Bonfire.Posts.LiveHandler do
     # |> debug("pc")
   end
 
-  @doc """
-  Shared helper: parse raw LiveView params and publish a post.
-  Called by `handle_event("post", ...)` and any other handler (e.g. broadcast) that needs the
-  full post-publish pipeline: param cleaning → changeset validation → upload handling →
-  circle/permission transform → `Bonfire.Posts.publish/1`.
-
-  Returns `{:ok, published}` or `{:error, reason}`.
-  """
   # Articles reuse the whole post pipeline, only swapping the schema/type created.
   defp post_publish_extra_opts(%{"create_object_type" => t}) when t in ["article", :article],
     do: [schema: Bonfire.Articles.Article]
@@ -250,6 +249,14 @@ defmodule Bonfire.Posts.LiveHandler do
 
   defp post_publish_extra_opts(_), do: []
 
+  @doc """
+  Shared helper: parse raw LiveView params and publish a post.
+  Called by `handle_event("post", ...)` and any other handler (e.g. broadcast) that needs the
+  full post-publish pipeline: param cleaning → changeset validation → upload handling →
+  circle/permission transform → `Bonfire.Posts.publish/1`.
+
+  Returns `{:ok, published}` or `{:error, reason}`.
+  """
   def publish_post(params, socket, extra_opts \\ []) do
     upload_metadata = params["upload_metadata"]
 
