@@ -1,0 +1,71 @@
+#: lib/views/post_live.ex:88
+#, elixir-autogen, elixir-format
+msgid "Comment not found or you don't have permission to view it"
+msgstr ""
+
+#: lib/runtime_config.ex:22
+#, elixir-autogen, elixir-format
+msgid "Compose a post"
+msgstr ""
+
+#: lib/live_handlers/posts_live_handler.ex:131
+#: lib/live_handlers/posts_live_handler.ex:134
+#, elixir-autogen, elixir-format
+msgid "Could not publish your post"
+msgstr ""
+
+#: lib/live_handlers/posts_live_handler.ex:166
+#, elixir-autogen, elixir-format
+msgid "Could not save your edit"
+msgstr ""
+
+#: lib/live_handlers/posts_live_handler.ex:151
+#, elixir-autogen, elixir-format
+msgid "Edited!"
+msgstr ""
+
+#: lib/views/post_live.ex:21
+#, elixir-autogen, elixir-format
+msgid "Post"
+msgstr ""
+
+#: lib/live_handlers/posts_live_handler.ex:116
+#, elixir-autogen, elixir-format
+msgid "Posted!"
+msgstr ""
+
+#: lib/runtime_config.ex:36
+#, elixir-autogen, elixir-format
+msgid "Posts"
+msgstr ""
+
+#: lib/live_handlers/posts_live_handler.ex:114
+#, elixir-autogen, elixir-format
+msgid "Scheduled for %{date}"
+msgstr ""
+
+#: lib/live_handlers/posts_live_handler.ex:116
+#, elixir-autogen, elixir-format
+msgid "Show"
+msgstr ""
+
+#: lib/views/post_live.ex:7
+#, elixir-autogen, elixir-format
+msgid "UI for posts"
+msgstr ""
+
+#: lib/views/post_live.ex:10
+#: lib/views/post_live.ex:10
+#, elixir-autogen, elixir-format
+msgid "User interface for writing and reading posts."
+msgstr ""
+
+#: lib/runtime_config.ex:20
+#, elixir-autogen, elixir-format
+msgid "Write your first post"
+msgstr ""
+
+#: lib/runtime_config.ex:21
+#, elixir-autogen, elixir-format
+msgid "Your voice is what makes the feed worth coming back to."
+msgstr ""
