@@ -47,4 +47,19 @@ defmodule Bonfire.UI.Posts.PostReplyLinkTest do
 
     refute main_text.("/post/#{post.id}/reply/6/#{other.id}") =~ "post page other reply"
   end
+
+  test "a link with a level but an empty reply id (trailing slash) is a not found, not a crash" do
+    alice = fake_user!()
+    post = publish(alice, nil, "post page with an empty reply id")
+    conn = conn(user: alice, account: alice.account)
+
+    # the positive first: the same post opens with a real reply id
+    conn
+    |> visit("/post/#{post.id}/reply/#{post.id}")
+    |> wait_async()
+    |> assert_has("[data-id=main_section]", text: "post page with an empty reply id")
+
+    assert_error_sent(404, fn -> get(conn, "/post/#{post.id}/reply/4/") end)
+    assert_error_sent(404, fn -> get(build_conn(), "/post/#{post.id}/reply/4/") end)
+  end
 end

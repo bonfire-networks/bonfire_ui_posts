@@ -10,6 +10,8 @@ defmodule Bonfire.UI.Posts.PostLive do
     description: l("User interface for writing and reading posts.")
   )
 
+  # a link with an empty reply id (a trailing slash) puts the level in its place, which is no id
+  on_mount {Bonfire.UI.Common.LivePlugs.RequireUidParams, ["reply_id"]}
   on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}
 
   def mount(params, session, socket) do
