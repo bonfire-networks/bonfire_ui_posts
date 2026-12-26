@@ -272,7 +272,9 @@ defmodule Bonfire.Posts.LiveHandler do
 
     current_user = current_user_required!(socket)
 
-    with %{valid?: true} <- post_changeset(attrs, current_user),
+    # before any file is uploaded
+    with :ok <- check_audience_chosen(params),
+         %{valid?: true} <- post_changeset(attrs, current_user),
          # a refused upload is `{:error, message}`: not a pair of attrs and media, so it goes to `else`
          {attrs, uploaded_media} when is_map(attrs) <-
            live_upload_files_into(attrs, current_user, upload_metadata, socket,
@@ -296,5 +298,12 @@ defmodule Bonfire.Posts.LiveHandler do
 
       Bonfire.Posts.publish(opts)
     end
+  end
+
+  # Post is off meanwhile, but only the server can guarantee it: nobody could read such a post
+  defp check_audience_chosen(params) do
+    if Bonfire.UI.Common.SmartInputLive.audience_not_chosen?(params["to_boundaries"]),
+      do: {:error, l("Choose who can see it first")},
+      else: :ok
   end
 end
